@@ -1,0 +1,8 @@
+node_modules
+dist
+.DS_Store
+# Real architecture docs and the tests that use them: kept on this computer only
+c4-example
+tests/local
+# Notes for Claude Code, kept on this computer only
+CLAUDE.md
