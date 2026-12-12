@@ -10,7 +10,9 @@ export interface ServeOptions { appDir: string; port: number; open: boolean; rea
 
 /** Serve the app on this computer only, with the files, and tell open pages when a file changes. */
 export function serve(o: ServeOptions): Promise<string> {
-  const clients = new Set<ServerResponse>(), index = readFileSync(join(o.appDir, 'index.html'), 'utf8')
+  const clients = new Set<ServerResponse>();
+  // Read on every page load: a rebuild while this runs renames the scripts the page must ask for.
+  const index = () => readFileSync(join(o.appDir, 'index.html'), 'utf8')
     .replace('<head>', '<head><script>window.__C4__={"mode":"serve"}</script>');
   let port = 0;
   const server = createServer((req, res) => {
@@ -20,7 +22,7 @@ export function serve(o: ServeOptions): Promise<string> {
     }
     const url = new URL(req.url ?? '/', 'http://x');
     res.setHeader('Cache-Control', 'no-store');
-    if (url.pathname === '/' || url.pathname === '/index.html') { res.writeHead(200, { 'Content-Type': TYPES['.html'] }).end(index); return; }
+    if (url.pathname === '/' || url.pathname === '/index.html') { res.writeHead(200, { 'Content-Type': TYPES['.html'] }).end(index()); return; }
     if (url.pathname === '/api/files') {
       try { res.writeHead(200, { 'Content-Type': TYPES['.json'] }).end(JSON.stringify(o.read())); } catch (e) { res.writeHead(500).end(String(e)); }
       return;
