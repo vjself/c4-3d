@@ -24,7 +24,8 @@ export interface Relationship {
   id: string; from: string; to: string; label: string; technology: string; bidirectional: boolean; sources: SourceRef[];
 }
 export interface Diagram { id: string; title: string; file: string; type: string; elementIds: string[]; relationshipIds: string[]; steps?: string[] }
-export interface Suggestion { key: string; a: string; b: string; reason: string; aLabel: string; bLabel: string }
+/** aWhere and bWhere are "file:line", so two elements with the same name can be told apart. */
+export interface Suggestion { key: string; a: string; b: string; reason: string; aLabel: string; bLabel: string; aWhere: string; bWhere: string }
 export type Decisions = Record<string, 'accept' | 'reject'>;
 export interface Note { file: string; text: string }
 export interface Workspace {

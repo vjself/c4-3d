@@ -1,8 +1,21 @@
 # C4-3D
 
+[![CI](https://github.com/vjself/c4-3d/actions/workflows/ci.yml/badge.svg)](https://github.com/vjself/c4-3d/actions/workflows/ci.yml)
+
 Turns Mermaid C4 diagrams in Markdown files into an interactive 3D view.
 
-## Setup
+## Install
+
+You need Node.js 22 or later.
+
+```
+npm install -g github:vjself/c4-3d
+c4-3d docs/                     # any folder of Markdown files with Mermaid C4 diagrams
+```
+
+Installing from GitHub builds the command first, so it takes longer than a usual install. To try it on a made-up example, clone the repo and run it on `examples/`.
+
+To work on it from a clone instead:
 
 ```
 npm install
@@ -28,6 +41,20 @@ Run `c4-3d --help` for every option. The `open` view serves only to this compute
 `check` exits with 1 on errors, so it can fail a CI job.
 
 An exported file contains your diagrams. Share it only with people who may see them.
+
+## In the 3D view
+
+| | Mouse or trackpad | Keyboard |
+|---|---|---|
+| Turn | drag | Q E, Shift+← → |
+| Tilt | drag | Shift+↑ ↓ |
+| Move | right-drag, Shift+drag | arrows, WASD |
+| Zoom | scroll, pinch | + − |
+| Fit everything | Fit button | F |
+
+Click a box to see its details; double-click to look inside it. Search with `/`. The Key button shows these controls too.
+
+When the same thing seems to be drawn in two files under different names, the view asks whether to combine them. Save your answers as `c4-3d.json` beside your Markdown; the command reads it from there.
 
 ## Working on the 3D view
 

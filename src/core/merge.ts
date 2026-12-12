@@ -92,7 +92,7 @@ export function mergeDiagrams(diagrams: RawDiagram[], notes: Note[] = [], diagno
     if (members.get(y)!.some(m => used.has(m.source.diagramId))) continue;
     if (isAncestor(x, b) || isAncestor(y, a)) continue;
     offered.add(pair);
-    suggestions.push({ key: decisionKey(a, b), a: x, b: y, aLabel: `${a.name} (${a.kind})`, bLabel: `${b.name} (${b.kind})`, reason: a.alias === b.alias ? `both use the alias "${a.alias}"` : 'same name, but in different places' });
+    suggestions.push({ key: decisionKey(a, b), a: x, b: y, aLabel: `${a.name} (${a.kind})`, bLabel: `${b.name} (${b.kind})`, aWhere: `${a.source.file}:${a.source.line}`, bWhere: `${b.source.file}:${b.source.line}`, reason: a.alias === b.alias ? `both use the alias "${a.alias}"` : 'same name, but in different places' });
   }
 
   const ids = new Map<string, string>(), elements = new Map<string, C4Element>(), dissolve = new Map<string, RawElement>();

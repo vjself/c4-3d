@@ -1,17 +1,51 @@
 {
   "name": "c4-3d",
-  "private": true,
   "version": "0.1.0",
+  "description": "Explore Mermaid C4 architecture diagrams in 3D",
+  "license": "MIT",
   "type": "module",
+  "bin": {
+    "c4-3d": "dist/cli/c4-3d.js"
+  },
+  "files": [
+    "dist/cli",
+    "dist/app",
+    "dist/export"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "c4",
+    "c4-model",
+    "mermaid",
+    "architecture",
+    "diagram",
+    "3d",
+    "cli"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vjself/c4-3d.git"
+  },
+  "homepage": "https://github.com/vjself/c4-3d#readme",
+  "bugs": "https://github.com/vjself/c4-3d/issues",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build && vite build --mode export && node scripts/inline.mjs && vite build --config vite.cli.config.ts",
     "test": "vitest run",
-    "c4": "node dist/cli/c4-3d.js"
+    "c4": "node dist/cli/c4-3d.js",
+    "prepack": "npm run build"
   },
-  "dependencies": {
+  "devDependencies": {
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
+    "@types/mdast": "^4.0.4",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.3.1",
     "elkjs": "^0.12.2",
     "minisearch": "^7.2.0",
     "react": "^19.3.1",
@@ -20,27 +54,10 @@
     "remark-gfm": "^4.0.1",
     "remark-parse": "^11.0.0",
     "three": "^0.187.0",
-    "unified": "^11.0.5",
-    "zustand": "^5.1.0"
-  },
-  "devDependencies": {
-    "@types/mdast": "^4.0.4",
-    "@types/node": "^26.6.11",
-    "@types/react": "^19.3.3",
-    "@types/react-dom": "^19.3.0",
-    "@types/three": "^0.187.0",
-    "@vitejs/plugin-react": "^6.3.1",
     "typescript": "^7.0.2",
+    "unified": "^11.0.5",
     "vite": "^8.4.1",
-    "vitest": "^5.1.2"
-  },
-  "bin": {
-    "c4-3d": "dist/cli/c4-3d.js"
-  },
-  "license": "MIT",
-  "description": "Explore Mermaid C4 architecture diagrams in 3D",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/vjself/c4-3d.git"
+    "vitest": "^5.1.2",
+    "zustand": "^5.1.0"
   }
 }

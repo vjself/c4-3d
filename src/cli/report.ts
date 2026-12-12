@@ -28,13 +28,13 @@ export function checkReport(ws: Workspace): CheckResult {
     }
   }
   if (ws.suggestions.length) {
-    lines.push(bold('Same thing?'), dim('  Answer in the app, then save c4-3d.json next to the files.'));
-    for (const s of ws.suggestions) lines.push(`  ${tag('note')}  ${s.aLabel} and ${s.bLabel}: ${s.reason}`);
+    lines.push(bold('Same thing?'), dim('  Answer in the 3D view (c4-3d open), then save c4-3d.json next to the files.'));
+    for (const s of ws.suggestions) lines.push(`  ${tag('note')}  ${s.aLabel} and ${s.bLabel}: ${s.reason}`, dim(`             ${s.aWhere}  ·  ${s.bWhere}`));
   }
   lines.push('', `${ws.diagrams.length} diagrams, ${ws.elements.size} elements. ${errors ? red(`${errors} errors`) : '0 errors'}, ${warnings ? yellow(`${warnings} warnings`) : '0 warnings'}, ${notes} notes.`);
   return {
     errors, warnings, notes, text: lines.join('\n'),
-    json: { summary: { diagrams: ws.diagrams.length, elements: ws.elements.size, errors, warnings, notes }, messages, checks: checks.map(({ id: _, ...c }) => c), suggestions: ws.suggestions.map(s => ({ a: s.aLabel, b: s.bLabel, reason: s.reason })) },
+    json: { summary: { diagrams: ws.diagrams.length, elements: ws.elements.size, errors, warnings, notes }, messages, checks: checks.map(({ id: _, ...c }) => c), suggestions: ws.suggestions.map(s => ({ a: s.aLabel, b: s.bLabel, aWhere: s.aWhere, bWhere: s.bWhere, reason: s.reason })) },
   };
 }
 
