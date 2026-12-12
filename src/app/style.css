@@ -29,7 +29,7 @@ ul{list-style:none;margin:0;padding:0}.links button{display:flex;flex-direction:
 .dock{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;z-index:2;pointer-events:none}.dock .panel{position:static;pointer-events:auto}
 .menu-open .dock{left:294px}.info-open .dock{right:354px}
 .bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px}.bar label{display:flex;gap:6px;align-items:center}.bar input{width:100px}
-.key{padding:8px 12px;font-size:12px;max-height:60vh;overflow:auto}.key li{display:flex;gap:8px;align-items:center}
+.key{padding:8px 12px;font-size:12px;max-height:60vh;overflow:auto}.moves{margin:8px 0 0;padding-top:6px;border-top:1px solid #33415a;display:grid;gap:2px}.moves div{display:flex;justify-content:space-between;gap:12px}.moves dt{color:#9aa7bd}.moves dd{margin:0}.key li{display:flex;gap:8px;align-items:center}
 @media(max-width:900px){
 .stage,.menu-open .stage{inset:0 0 100px 0}.dock,.menu-open .dock,.info-open .dock{left:12px;right:12px}
 .side{width:min(300px,calc(100% - 60px));z-index:6;box-shadow:0 0 0 100vmax #0008}

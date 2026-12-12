@@ -248,6 +248,37 @@ function Camera() {
     const pos = out.multiplyScalar(dist).add(center);
     void c.setLookAt(pos.x, pos.y, pos.z, center.x, center.y, center.z, move);
   }, [focus, layout, size.width, size.height]);
+  useEffect(() => {
+    // Keyboard camera: arrows or WASD move over the floor, Shift+arrows or Q/E turn, +/- zoom, F fits.
+    // Holding Shift makes a left-drag move instead of turn, for trackpads without an easy right-drag.
+    const action = (c: CameraControls) => (c.constructor as unknown as { ACTION: Record<'ROTATE' | 'TRUCK', CameraControls['mouseButtons']['left']> }).ACTION;
+    const down = (e: KeyboardEvent) => {
+      const c = ref.current;
+      if (!c || e.metaKey || e.ctrlKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test((e.target as HTMLElement).tagName)) return;
+      if (e.key === 'Shift') { c.mouseButtons.left = action(c).TRUCK; return; }
+      const k = e.key.length === 1 ? e.key.toLowerCase() : e.key, smooth = !reduced();
+      const turn = 0.12 * Math.PI, step = Math.max(2, c.distance * 0.12);
+      const pan = (right: number, fwd: number) => {
+        const a = c.azimuthAngle, t = c.getTarget(new THREE.Vector3(), true);
+        void c.moveTo(t.x + step * (right * Math.cos(a) - fwd * Math.sin(a)), t.y, t.z + step * (-right * Math.sin(a) - fwd * Math.cos(a)), smooth);
+      };
+      const moves: Record<string, () => void> = e.shiftKey ? {
+        ArrowLeft: () => void c.rotate(turn, 0, smooth), ArrowRight: () => void c.rotate(-turn, 0, smooth),
+        ArrowUp: () => void c.rotate(0, -turn / 2, smooth), ArrowDown: () => void c.rotate(0, turn / 2, smooth),
+      } : {
+        ArrowLeft: () => pan(-1, 0), a: () => pan(-1, 0), ArrowRight: () => pan(1, 0), d: () => pan(1, 0),
+        ArrowUp: () => pan(0, 1), w: () => pan(0, 1), ArrowDown: () => pan(0, -1), s: () => pan(0, -1),
+        q: () => void c.rotate(turn, 0, smooth), e: () => void c.rotate(-turn, 0, smooth),
+        '+': () => void c.dolly(c.distance * 0.25, smooth), '=': () => void c.dolly(c.distance * 0.25, smooth), '-': () => void c.dolly(-c.distance * 0.33, smooth),
+        f: () => useStore.getState().frameAll(),
+      };
+      const m = moves[k];
+      if (m) { e.preventDefault(); m(); }
+    };
+    const up = (e: KeyboardEvent) => { const c = ref.current; if (c && (e.key === 'Shift' || e.type === 'blur')) c.mouseButtons.left = action(c).ROTATE; };
+    addEventListener('keydown', down); addEventListener('keyup', up); addEventListener('blur', up as unknown as EventListener);
+    return () => { removeEventListener('keydown', down); removeEventListener('keyup', up); removeEventListener('blur', up as unknown as EventListener); };
+  }, []);
   const flat = useStore(s => s.flat);
   return <CameraControls ref={ref} makeDefault minDistance={4} maxDistance={600} maxPolarAngle={flat ? 0.001 : Math.PI * 0.49} smoothTime={0.3} />;
 }

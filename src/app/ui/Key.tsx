@@ -12,6 +12,14 @@ const Shape = ({ kind, color }: { kind: string; color: string }) => <svg width="
     : <rect x={kind === 'component' ? 6 : kind === 'container' ? 4 : 1} y="4" width={kind === 'component' ? 14 : kind === 'container' ? 18 : 24} height="12" rx="1" />}
 </svg>;
 
+const MOVES: [string, string][] = [
+  ['Drag · Q E · Shift+← →', 'Turn'],
+  ['Shift+↑ ↓', 'Tilt'],
+  ['Right-drag · Shift+drag · ← → ↑ ↓ · WASD', 'Move'],
+  ['Scroll · pinch · + −', 'Zoom'],
+  ['F', 'Fit everything'],
+];
+
 /** Explains only what appears in the loaded files. */
 export function Key() {
   const ws = useStore(s => s.ws)!, heat = useStore(s => s.heat), all = [...ws.elements.values()];
@@ -33,5 +41,6 @@ export function Key() {
   add(true, 'link', '#ffe08a', 'Link you are looking at');
   add(true, 'ring', '#ffffff', 'Selected or pointed at');
   if (heat) rows.unshift(['heat', '', 'Colors show links: dark = few, yellow = the most on that level']);
-  return <div className="panel key" role="region" aria-label="Key"><ul>{rows.map(([k, c, t]) => <li key={t}>{k === 'heat' ? <span className="ramp" /> : <Shape kind={k} color={c} />}{t}</li>)}</ul></div>;
+  return <div className="panel key" role="region" aria-label="Key"><ul>{rows.map(([k, c, t]) => <li key={t}>{k === 'heat' ? <span className="ramp" /> : <Shape kind={k} color={c} />}{t}</li>)}</ul>
+    <dl className="moves" aria-label="Camera controls">{MOVES.map(([k, t]) => <div key={t}><dt>{k}</dt><dd>{t}</dd></div>)}</dl></div>;
 }
