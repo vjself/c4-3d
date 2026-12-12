@@ -4,5 +4,6 @@ dist
 # Real architecture docs and the tests that use them: kept on this computer only
 c4-example
 tests/local
-# Notes for Claude Code, kept on this computer only
+# Notes for Claude Code and the design plan, kept on this computer only
 CLAUDE.md
+plan.md
