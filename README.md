@@ -6,6 +6,8 @@ A command-line tool that turns [Mermaid C4](https://mermaid.js.org/syntax/c4.htm
 
 **[Try the live demo](https://vjself.github.io/c4-3d/)**: a small made-up online shop, with a step-by-step story.
 
+[![The Online Shop example in C4-3D: the system on top, and its containers on a floor below it](docs/screenshot.png)](https://vjself.github.io/c4-3d/)
+
 ## Why
 
 The [C4 model](https://c4model.com) describes software at four levels: context, containers, components and code. Teams that keep architecture as code often write each level as a separate Mermaid diagram in their docs. It is then hard to see how the levels fit together, and easy for them to drift apart.
