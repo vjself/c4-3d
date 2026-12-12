@@ -35,7 +35,7 @@
     "build": "tsc --noEmit && vite build && vite build --mode export && node scripts/inline.mjs && vite build --config vite.cli.config.ts",
     "test": "vitest run",
     "c4": "node dist/cli/c4-3d.js",
-    "prepack": "npm run build"
+    "prepare": "npm run build"
   },
   "devDependencies": {
     "@react-three/drei": "^10.7.9",

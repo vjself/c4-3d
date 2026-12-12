@@ -18,8 +18,7 @@ Installing from GitHub builds the command first, so it takes longer than a usual
 To work on it from a clone instead:
 
 ```
-npm install
-npm run build
+npm install     # also builds the command
 npm link        # optional: makes the c4-3d command available everywhere
 ```
 
