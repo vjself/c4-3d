@@ -8,8 +8,8 @@ const isInput = (name: string) => /\.(md|markdown|mmd)$/i.test(name) || basename
 const SKIP = new Set(['node_modules', 'dist', 'build']);
 
 /**
- * Read the Markdown files under each path. Names match what the browser gives a dropped folder
- * ("folder/file.md"), so saved "same thing?" answers work in both.
+ * Read the Markdown files under each path. Names are "folder/file.md", relative to the parent of the
+ * folder given; saved "same thing?" answers in c4-3d.json are keyed by them.
  */
 export function collect(paths: string[]): { files: InputFile[]; roots: string[]; missing: string[] } {
   const files: InputFile[] = [], missing: string[] = [], roots: string[] = [], seen = new Set<string>();

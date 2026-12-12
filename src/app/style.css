@@ -21,7 +21,7 @@ ul{list-style:none;margin:0;padding:0}.links button{display:flex;flex-direction:
 .filters{display:flex;flex-direction:column;gap:5px;padding-top:6px}.filters select{width:100%}
 .toast{left:50%;top:12px;transform:translateX(-50%);z-index:5}.toast.error{border-color:#f87171}
 .welcome{max-width:520px;margin:auto;padding:12vh 20px}.welcome h1{font-size:40px;margin:0}
-.compact{margin-top:auto}.nogl{padding:80px 320px}[hidden]{display:none!important}
+.nogl{padding:80px 320px}[hidden]{display:none!important}
 .top{display:flex;gap:6px;align-items:flex-start}.top .search{flex:1;min-width:0}
 .menu{left:12px;top:12px;padding:6px 12px;cursor:pointer}
 .corner{position:absolute;right:10px;top:10px;display:flex;gap:4px;z-index:1}.details.folded{padding-right:90px}.details.folded h2{margin:0;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.details nav{margin-right:80px}
