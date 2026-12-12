@@ -1,7 +1,7 @@
 {
   "name": "c4-3d",
   "version": "0.1.0",
-  "description": "Explore Mermaid C4 architecture diagrams in 3D",
+  "description": "CLI that turns Mermaid C4 diagrams in Markdown into an interactive 3D view, and checks them for consistency",
   "license": "MIT",
   "type": "module",
   "bin": {
@@ -20,15 +20,20 @@
     "c4-model",
     "mermaid",
     "architecture",
-    "diagram",
+    "software-architecture",
+    "architecture-diagrams",
+    "diagrams-as-code",
     "3d",
-    "cli"
+    "threejs",
+    "cli",
+    "visualization",
+    "documentation"
   ],
   "repository": {
     "type": "git",
     "url": "https://github.com/vjself/c4-3d.git"
   },
-  "homepage": "https://github.com/vjself/c4-3d#readme",
+  "homepage": "https://vjself.github.io/c4-3d/",
   "bugs": "https://github.com/vjself/c4-3d/issues",
   "scripts": {
     "dev": "vite",

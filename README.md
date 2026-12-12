@@ -2,20 +2,55 @@
 
 [![CI](https://github.com/vjself/c4-3d/actions/workflows/ci.yml/badge.svg)](https://github.com/vjself/c4-3d/actions/workflows/ci.yml)
 
-Turns Mermaid C4 diagrams in Markdown files into an interactive 3D view.
+A command-line tool that turns [Mermaid C4](https://mermaid.js.org/syntax/c4.html) diagrams in Markdown files into an interactive 3D view, and checks them for consistency.
+
+**[Try the live demo](https://vjself.github.io/c4-3d/)**: a small made-up online shop, with a step-by-step story.
+
+## Why
+
+The [C4 model](https://c4model.com) describes software at four levels: context, containers, components and code. Teams that keep architecture as code often write each level as a separate Mermaid diagram in their docs. It is then hard to see how the levels fit together, and easy for them to drift apart.
+
+C4-3D reads all those diagrams at once and:
+
+- **stacks the levels in 3D.** Each box sits above what is inside it, so you can open a system, then a container, and follow a link across levels.
+- **joins the same thing drawn in several files**, even under different aliases. When it isn't sure, it asks.
+- **checks the diagrams against each other**: links a lower level adds or leaves out, elements with no links or no description. `c4-3d check` can fail a CI job.
+- **plays `C4Dynamic` diagrams as stories**, one step at a time.
+- **keeps your docs private.** The view runs only on your computer, and an export is one HTML file you choose who to share with.
+
+It reads `C4Context`, `C4Container`, `C4Component` and `C4Dynamic` blocks from any Markdown file. For example:
+
+````markdown
+```mermaid
+C4Container
+title Online Shop — Containers
+Person(shopper, "Shopper")
+System_Boundary(shop, "Online Shop") {
+  Container(web, "Web Store", "React")
+  Container(api, "Shop API", "Node.js")
+  ContainerDb(db, "Orders Database", "PostgreSQL")
+}
+Rel(shopper, web, "Shops using", "HTTPS")
+Rel(web, api, "Calls", "JSON/HTTPS")
+Rel(api, db, "Reads and writes", "SQL")
+```
+````
+
+The full example is in [`examples/story-example.md`](examples/story-example.md).
 
 ## Install
 
-You need Node.js 22 or later.
+You need Node.js 22 or later. Run it straight from GitHub, with no install:
 
 ```
-npm install -g github:vjself/c4-3d
-c4-3d docs/                     # any folder of Markdown files with Mermaid C4 diagrams
+npx github:vjself/c4-3d docs/  # any folder of Markdown files with Mermaid C4 diagrams
 ```
 
-Installing from GitHub builds the command first, so it takes longer than a usual install. To try it on a made-up example, clone the repo and run it on `examples/`.
+The first run builds the command, so it takes longer than later runs. To try it on a made-up example, clone the repo and run it on `examples/`.
 
-To work on it from a clone instead:
+To keep the `c4-3d` command on your computer, install it from a clone (`npm install -g github:…` does not work, because of an npm bug with global installs that need a build).
+
+From a clone:
 
 ```
 npm install     # also builds the command
